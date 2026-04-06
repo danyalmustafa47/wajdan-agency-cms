@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Wajdan Agency CMS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Barlow',sans-serif;background:#0e0e0e;color:#e8e8e8;min-height:100vh;display:flex}
+    .shell{display:flex;width:100%;min-height:100vh}
+    /* LEFT */
+    .left{width:210px;min-width:210px;background:#111;border-right:1px solid rgba(255,102,0,0.2);display:flex;flex-direction:column;padding:24px 0 18px;position:fixed;height:100vh}
+    .brand{text-align:center;padding:0 16px 22px;border-bottom:1px solid rgba(255,255,255,0.05)}
+    .brand-ico{font-size:18px;display:block;margin-bottom:5px}
+    .brand-name{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:4px;color:#fff;line-height:1}
+    .brand-sub{font-family:'Barlow Condensed',sans-serif;font-size:0.6rem;letter-spacing:3px;color:#ff6600;text-transform:uppercase;margin-top:3px}
+    nav{padding:18px 10px;flex:1}
+    nav a{display:flex;align-items:center;gap:9px;padding:10px 13px;border-radius:7px;color:rgba(255,255,255,0.35);text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:3px;border:1px solid transparent;cursor:pointer;transition:all 0.2s}
+    nav a.active,nav a:hover{color:#fff;background:rgba(255,102,0,0.12);border-color:rgba(255,102,0,0.28)}
+    .left-foot{padding:0 16px;font-family:'Barlow Condensed',sans-serif;font-size:0.58rem;letter-spacing:1px;color:rgba(255,255,255,0.12);text-align:center}
+    .sep{width:1px;background:linear-gradient(to bottom,transparent,rgba(255,102,0,0.6) 30%,rgba(255,140,0,0.85) 50%,rgba(255,102,0,0.6) 70%,transparent);flex-shrink:0;position:fixed;left:210px;height:100vh}
+    /* RIGHT */
+    .right{margin-left:211px;flex:1;background:#141414;padding:26px 30px;min-height:100vh}
+    .page{display:none}.page.active{display:block}
+    .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+    .page-title{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:4px;color:#fff}
+    .page-title span{color:#ff6600}
+    .topdate{font-family:'Barlow Condensed',sans-serif;font-size:0.65rem;letter-spacing:2px;color:#555;text-transform:uppercase}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:22px}
+    .stat{background:#1a1a1a;border:1px solid rgba(255,255,255,0.05);border-radius:9px;padding:16px 18px;position:relative;overflow:hidden;transition:border-color 0.3s,transform 0.2s}
+    .stat:hover{border-color:rgba(255,102,0,0.3);transform:translateY(-2px)}
+    .stat::after{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:#ff6600}
+    .stat-num{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:#ff6600;line-height:1}
+    .stat-lbl{font-family:'Barlow Condensed',sans-serif;font-size:0.62rem;letter-spacing:2px;color:#555;text-transform:uppercase;margin-top:4px}
+    .stat-ico{position:absolute;top:12px;right:12px;font-size:18px;opacity:0.1}
+    .sec-lbl{font-family:'Barlow Condensed',sans-serif;font-size:0.62rem;letter-spacing:3px;color:#ff6600;text-transform:uppercase;margin-bottom:11px;display:flex;align-items:center;gap:10px}
+    .sec-lbl::after{content:'';flex:1;height:1px;background:rgba(255,255,255,0.05)}
+    .form-box{background:#1a1a1a;border:1px solid rgba(255,102,0,0.28);border-radius:10px;padding:18px;margin-bottom:22px}
+    .form-row{display:flex;gap:9px;margin-bottom:9px;flex-wrap:wrap}
+    .form-box input,.form-box select{flex:1;min-width:130px;padding:10px 12px;background:#0e0e0e;border:1px solid #2a2a2a;border-radius:6px;color:#e8e8e8;font-family:'Barlow',sans-serif;font-size:0.82rem;outline:none;-webkit-appearance:none}
+    .form-box input:focus,.form-box select:focus{border-color:#ff6600;box-shadow:0 0 0 2px rgba(255,102,0,0.1)}
+    .form-box input::placeholder{color:#3a3a3a}
+    .form-box select option{background:#1a1a1a}
+    .sbtn{width:100%;padding:11px;background:#ff6600;color:#fff;border:none;border-radius:6px;font-family:'Bebas Neue',sans-serif;font-size:0.95rem;letter-spacing:3px;cursor:pointer;margin-top:3px;transition:background 0.2s,transform 0.15s}
+    .sbtn:hover{background:#e55a00;transform:translateY(-1px)}
+    .msg{text-align:center;margin-top:9px;font-size:0.8rem;font-weight:600;letter-spacing:1px;min-height:16px}
+    .tbox{background:#1a1a1a;border:1px solid rgba(255,255,255,0.05);border-radius:10px;overflow:hidden}
+    .thead{padding:14px 18px;border-bottom:1px solid rgba(255,255,255,0.05);display:flex;align-items:center;justify-content:space-between}
+    .thead h2{font-family:'Barlow Condensed',sans-serif;font-size:0.65rem;letter-spacing:3px;color:#555;text-transform:uppercase}
+    .reccount{font-family:'Bebas Neue',sans-serif;font-size:0.85rem;letter-spacing:2px;color:#ff6600}
+    .twrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse}
+    th{padding:10px 14px;text-align:left;font-family:'Barlow Condensed',sans-serif;font-size:0.62rem;letter-spacing:2px;text-transform:uppercase;color:#555;border-bottom:1px solid rgba(255,255,255,0.05);white-space:nowrap}
+    th:first-child{color:#ff6600}
+    td{padding:12px 14px;border-bottom:1px solid rgba(255,255,255,0.03);font-size:0.82rem;color:#aaa;white-space:nowrap}
+    td strong{color:#e8e8e8;font-weight:600}
+    tr:last-child td{border-bottom:none}
+    tr:hover td{background:rgba(255,102,0,0.04)}
+    .badge{padding:3px 9px;border-radius:4px;font-family:'Barlow Condensed',sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer}
+    .badge.active{background:rgba(0,180,80,0.1);color:#2ecc71;border:1px solid rgba(0,180,80,0.2)}
+    .badge.paused{background:rgba(255,150,0,0.1);color:#f39c12;border:1px solid rgba(255,150,0,0.2)}
+    .badge.completed{background:rgba(100,150,255,0.1);color:#7fb3f5;border:1px solid rgba(100,150,255,0.2)}
+    .badge.paid{background:rgba(0,180,80,0.1);color:#2ecc71;border:1px solid rgba(0,180,80,0.2)}
+    .badge.unpaid{background:rgba(255,50,50,0.1);color:#e74c3c;border:1px solid rgba(255,50,50,0.2)}
+    .badge.pending{background:rgba(255,150,0,0.1);color:#f39c12;border:1px solid rgba(255,150,0,0.2)}
+    .delbtn{background:transparent;border:1px solid rgba(255,50,50,0.22);color:rgba(255,80,80,0.55);padding:4px 9px;border-radius:4px;cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-size:0.62rem;letter-spacing:1.5px;text-transform:uppercase;transition:all 0.2s}
+    .delbtn:hover{background:rgba(192,57,43,0.18);border-color:#e74c3c;color:#fff}
+    .empty{text-align:center;color:#333;padding:38px 20px;font-family:'Barlow Condensed',sans-serif;font-size:0.78rem;letter-spacing:2px;text-transform:uppercase}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <aside class="left">
+    <div class="brand">
+      <span class="brand-ico">⚡</span>
+      <div class="brand-name">Wajdan</div>
+      <div class="brand-sub">Agency CMS</div>
+    </div>
+    <nav>
+      <a class="active" onclick="showPage('clients',this)">👥 &nbsp;Clients</a>
+      <a onclick="showPage('invoices',this)">🧾 &nbsp;Invoices</a>
+      <a style="opacity:0.3;pointer-events:none">📊 &nbsp;Campaigns</a>
+      <a style="opacity:0.3;pointer-events:none">📈 &nbsp;Reports</a>
+      <a style="opacity:0.3;pointer-events:none">⚙️ &nbsp;Settings</a>
+    </nav>
+    <div class="left-foot">Wajdan Agency v1.0</div>
+  </aside>
+  <div class="sep"></div>
+  <main class="right">
+
+    <!-- CLIENTS -->
+    <div id="page-clients" class="page active">
+      <div class="topbar">
+        <div class="page-title">Client <span>Roster</span></div>
+        <div class="topdate" id="dt1"></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="stat-num" id="c-total">0</div><div class="stat-lbl">Total Clients</div><div class="stat-ico">👥</div></div>
+        <div class="stat"><div class="stat-num" id="c-active">0</div><div class="stat-lbl">Active</div><div class="stat-ico">⚡</div></div>
+        <div class="stat"><div class="stat-num" id="c-rev">0</div><div class="stat-lbl">Monthly Revenue (PKR)</div><div class="stat-ico">💰</div></div>
+      </div>
+      <div class="sec-lbl">Add New Client</div>
+      <div class="form-box">
+        <div class="form-row">
+          <input type="text" id="c-name" placeholder="Client / Business Name">
+          <input type="text" id="c-contact" placeholder="Contact Number">
+        </div>
+        <div class="form-row">
+          <select id="c-service">
+            <option>Meta Ads</option><option>SEO</option>
+            <option>Social Media Management</option><option>Lead Generation</option>
+            <option>CRM Automation</option><option>Full Package</option>
+          </select>
+          <select id="c-status"><option>Active</option><option>Paused</option><option>Completed</option></select>
+          <input type="number" id="c-fee" placeholder="Monthly Fee (PKR)">
+        </div>
+        <button class="sbtn" onclick="addClient()">Add Client</button>
+        <p class="msg" id="c-msg"></p>
+      </div>
+      <div class="sec-lbl">Client Directory</div>
+      <div class="tbox">
+        <div class="thead"><h2>All Clients</h2><div class="reccount" id="c-count">0 Records</div></div>
+        <div class="twrap"><table><thead><tr><th>#</th><th>Client</th><th>Contact</th><th>Service</th><th>Status</th><th>Fee (PKR)</th><th>Added</th><th>Action</th></tr></thead><tbody id="c-list"></tbody></table></div>
+      </div>
+    </div>
+
+    <!-- INVOICES -->
+    <div id="page-invoices" class="page">
+      <div class="topbar">
+        <div class="page-title">Invoice <span>Manager</span></div>
+        <div class="topdate" id="dt2"></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="stat-num" id="i-total">0</div><div class="stat-lbl">Total Invoices</div><div class="stat-ico">🧾</div></div>
+        <div class="stat"><div class="stat-num" id="i-paid">0</div><div class="stat-lbl">Paid</div><div class="stat-ico">✅</div></div>
+        <div class="stat"><div class="stat-num" id="i-due">0</div><div class="stat-lbl">Amount Due (PKR)</div><div class="stat-ico">⏳</div></div>
+      </div>
+      <div class="sec-lbl">Create New Invoice</div>
+      <div class="form-box">
+        <div class="form-row">
+          <input type="text" id="i-client" placeholder="Client Name">
+          <input type="text" id="i-desc" placeholder="Service Description">
+        </div>
+        <div class="form-row">
+          <input type="number" id="i-amount" placeholder="Amount (PKR)">
+          <select id="i-status"><option>Unpaid</option><option>Paid</option><option>Pending</option></select>
+          <input type="date" id="i-due">
+        </div>
+        <button class="sbtn" onclick="addInvoice()">Create Invoice</button>
+        <p class="msg" id="i-msg"></p>
+      </div>
+      <div class="sec-lbl">Invoice Directory</div>
+      <div class="tbox">
+        <div class="thead"><h2>All Invoices</h2><div class="reccount" id="i-count">0 Records</div></div>
+        <div class="twrap"><table><thead><tr><th>#</th><th>Invoice ID</th><th>Client</th><th>Description</th><th>Amount (PKR)</th><th>Status</th><th>Due Date</th><th>Action</th></tr></thead><tbody id="i-list"></tbody></table></div>
+      </div>
+    </div>
+
+  </main>
+</div>
+<script>
+  const dtStr = new Date().toLocaleDateString('en-PK',{weekday:'long',year:'numeric',month:'long',day:'numeric'}).toUpperCase();
+  document.getElementById('dt1').textContent = dtStr;
+  document.getElementById('dt2').textContent = dtStr;
+
+  function showPage(name, el){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));
+    document.getElementById('page-'+name).classList.add('active');
+    el.classList.add('active');
+    if(name==='clients') renderClients();
+    else renderInvoices();
+  }
+
+  async function addClient(){
+    const name=document.getElementById('c-name').value.trim();
+    const contact=document.getElementById('c-contact').value.trim();
+    const service=document.getElementById('c-service').value;
+    const status=document.getElementById('c-status').value;
+    const fee=document.getElementById('c-fee').value.trim();
+    const msg=document.getElementById('c-msg');
+    if(!name||!contact||!fee){msg.style.color='#e74c3c';msg.textContent='Please fill all required fields';return;}
+    const res=await fetch('/clients',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,contact,service,status,fee:parseInt(fee)})});
+    const data=await res.json();
+    msg.style.color='#2ecc71';msg.textContent=data.message;
+    document.getElementById('c-name').value='';document.getElementById('c-contact').value='';document.getElementById('c-fee').value='';
+    setTimeout(()=>msg.textContent='',3000);
+    renderClients();
+  }
+
+  async function deleteClient(id){
+    if(!confirm('Remove this client?'))return;
+    await fetch('/clients/'+id,{method:'DELETE'});
+    renderClients();
+  }
+
+  async function renderClients(){
+    const res=await fetch('/clients');
+    const clients=await res.json();
+    const tbody=document.getElementById('c-list');
+    tbody.innerHTML='';
+    let rev=0,active=0;
+    if(clients.length===0){tbody.innerHTML='<tr><td colspan="8" class="empty">No clients yet — add your first client above</td></tr>';}
+    clients.forEach((c,i)=>{
+      rev+=c.fee;if(c.status==='Active')active++;
+      const cls=c.status.toLowerCase();
+      tbody.innerHTML+=`<tr><td style="color:#444;font-size:0.72rem">${String(i+1).padStart(2,'0')}</td><td><strong>${c.name}</strong></td><td>${c.contact}</td><td>${c.service}</td><td><span class="badge ${cls}">${c.status}</span></td><td style="color:#e8e8e8;font-weight:600">${c.fee.toLocaleString()}</td><td style="color:#444;font-size:0.75rem">${c.added}</td><td><button class="delbtn" onclick="deleteClient(${c.id})">Remove</button></td></tr>`;
+    });
+    document.getElementById('c-total').textContent=clients.length;
+    document.getElementById('c-active').textContent=active;
+    document.getElementById('c-rev').textContent=rev.toLocaleString();
+    document.getElementById('c-count').textContent=`${clients.length} Record${clients.length!==1?'s':''}`;
+  }
+
+  async function addInvoice(){
+    const client=document.getElementById('i-client').value.trim();
+    const description=document.getElementById('i-desc').value.trim();
+    const amount=document.getElementById('i-amount').value.trim();
+    const status=document.getElementById('i-status').value;
+    const due_date=document.getElementById('i-due').value||'—';
+    const msg=document.getElementById('i-msg');
+    if(!client||!description||!amount){msg.style.color='#e74c3c';msg.textContent='Please fill all required fields';return;}
+    const res=await fetch('/invoices',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({client,description,amount:parseInt(amount),status,due_date})});
+    const data=await res.json();
+    msg.style.color='#2ecc71';msg.textContent=data.message;
+    document.getElementById('i-client').value='';document.getElementById('i-desc').value='';document.getElementById('i-amount').value='';document.getElementById('i-due').value='';
+    setTimeout(()=>msg.textContent='',3000);
+    renderInvoices();
+  }
+
+  async function deleteInvoice(id){
+    if(!confirm('Delete this invoice?'))return;
+    await fetch('/invoices/'+id,{method:'DELETE'});
+    renderInvoices();
+  }
+
+  async function toggleStatus(id){
+    await fetch('/invoices/'+id+'/status',{method:'PATCH'});
+    renderInvoices();
+  }
+
+  async function renderInvoices(){
+    const res=await fetch('/invoices');
+    const invs=await res.json();
+    const tbody=document.getElementById('i-list');
+    tbody.innerHTML='';
+    let paid=0,due=0;
+    if(invs.length===0){tbody.innerHTML='<tr><td colspan="8" class="empty">No invoices yet — create your first invoice above</td></tr>';}
+    invs.forEach((inv,i)=>{
+      if(inv.status==='Paid')paid++;else due+=inv.amount;
+      const cls=inv.status.toLowerCase();
+      tbody.innerHTML+=`<tr><td style="color:#444;font-size:0.72rem">${String(i+1).padStart(2,'0')}</td><td style="color:#ff6600;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px">${inv.inv_id}</td><td><strong>${inv.client}</strong></td><td>${inv.description}</td><td style="color:#e8e8e8;font-weight:600">${inv.amount.toLocaleString()}</td><td><span class="badge ${cls}" onclick="toggleStatus(${inv.id})" title="Click to change status">${inv.status}</span></td><td style="color:#555;font-size:0.75rem">${inv.due_date}</td><td><button class="delbtn" onclick="deleteInvoice(${inv.id})">Delete</button></td></tr>`;
+    });
+    document.getElementById('i-total').textContent=invs.length;
+    document.getElementById('i-paid').textContent=paid;
+    document.getElementById('i-due').textContent=due.toLocaleString();
+    document.getElementById('i-count').textContent=`${invs.length} Record${invs.length!==1?'s':''}`;
+  }
+
+  renderClients();
+</script>
+</body>
+</html>
